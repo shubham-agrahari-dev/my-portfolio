@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-mist: #8a8a8e;
+
+  --font-display: var(--font-family-display);
+  --font-body: var(--font-family-body);
+  --font-mono: var(--font-family-mono);
+}
+
+:root {
+  --font-family-display: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-family-body: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-family-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo,
+    Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #000;
+  scroll-behavior: auto;
+}
+
+body {
+  background: #000;
+  font-family: var(--font-family-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #fff;
+  color: #000;
+}
+
+/* Hide native cursor on devices that support hover (desktop) so the custom
+   cursor can take over. Touch devices keep the default. */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  a,
+  button {
+    cursor: none !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-family-display);
+  letter-spacing: -0.03em;
+}
+
+.font-mono {
+  font-family: var(--font-family-mono);
+}
+
+.hairline {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0)
+  );
+  height: 1px;
+}
+
+.text-mist {
+  color: var(--color-mist);
+}
+
+/* Utility: soft radial glow used sparingly behind key moments */
+.glow {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+/* Scrollbar - minimal, monochrome */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus, monochrome, doesn't rely on color alone */
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 4px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
